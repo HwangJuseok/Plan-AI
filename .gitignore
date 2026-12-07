@@ -4,7 +4,9 @@
 backend/.venv/
 backend/__pycache__/
 backend/app/__pycache__/
-backend/.env # ⬅️ 비밀키 파일
+# 비밀키 파일 (같은 줄에 주석을 달면 규칙이 동작하지 않음)
+backend/.env
+**/.env
 
 # Node Modules (Frontend)
 frontend/node_modules/

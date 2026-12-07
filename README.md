@@ -1,6 +1,12 @@
 <div align="center">
 
-# ✈️ Plan-AI: AI 기반 맞춤형 여행 계획 생성 서비스
+# ✈️ Plan-AI
+
+### AI 기반 맞춤형 여행 계획 생성 서비스
+
+**"Gemini AI가 당신의 취향을 분석하여, 단 몇 초 만에 구조화된 여행 스케줄을 제안합니다."**
+
+🌐 **라이브 데모: [aiplanai.vercel.app](https://aiplanai.vercel.app/)**
 
 [![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge&logo=vercel)](https://aiplanai.vercel.app/)
 ![Status](https://img.shields.io/badge/Status-Live_Service-success?style=for-the-badge)
@@ -11,34 +17,30 @@
 ![Gemini](https://img.shields.io/badge/Gemini-flash--latest-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Render](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
 
-> **"Gemini AI가 당신의 취향을 분석하여, 단 몇 초 만에 구조화된 여행 스케줄을 제안합니다."**
-
-### 🔗 [https://aiplanai.vercel.app/](https://aiplanai.vercel.app/) — 라이브 데모 바로가기
-
 </div>
 
 ---
 
 ## 📖 목차
 
-1. [프로젝트 심층 소개](#-1-프로젝트-심층-소개-overview)
-2. [사용 기술 및 라이브러리](#-2-사용-기술-및-라이브러리-tech-stack--dependencies)
-3. [핵심 기능 및 상세 로직](#-3-핵심-기능-및-상세-로직-key-features--logic)
-4. [프로젝트 구조](#-4-프로젝트-구조-및-파일-설명-directory-structure)
-5. [Getting Started](#-5-getting-started-설치-및-실행-가이드)
-6. [Troubleshooting & Dev Log](#-6-troubleshooting--dev-log-트러블슈팅-및-개발-일지)
+- [1. 프로젝트 심층 소개 (Overview)](#-1-프로젝트-심층-소개-overview)
+- [2. 사용 기술 및 라이브러리 (Tech Stack & Dependencies)](#-2-사용-기술-및-라이브러리-tech-stack--dependencies)
+- [3. 핵심 기능 및 상세 로직 (Key Features & Logic)](#️-3-핵심-기능-및-상세-로직-key-features--logic)
+- [4. 프로젝트 구조 및 파일 설명 (Directory Structure)](#-4-프로젝트-구조-및-파일-설명-directory-structure)
+- [5. Getting Started (설치 및 실행 가이드)](#-5-getting-started-설치-및-실행-가이드)
+- [6. Troubleshooting & Dev Log (트러블슈팅 및 개발 일지)](#️-6-troubleshooting--dev-log-트러블슈팅-및-개발-일지)
 
 ---
 
-## 🧭 1. 프로젝트 심층 소개 (Overview)
+## 🔍 1. 프로젝트 심층 소개 (Overview)
 
-### 어떤 문제를 풀기 위한 프로젝트인가
+### 1-1. 어떤 문제를 풀기 위한 프로젝트인가
 
 여행 일정을 직접 짜려면 지역 조사, 동선 계산, 예산 배분, 취향 반영까지 최소 수십 분이 걸립니다. **Plan-AI**는 이 과정을 **10단계의 짧은 멀티스텝 폼**으로 구조화해 사용자의 취향(여행지, 기간, 인원, 숙소 위치, 예산, 교통수단, 여행 페이스, 분위기, 관심사, 식사 제한)을 입력받고, 이를 **Gemini 생성형 AI**에게 넘겨 **하루 단위 스케줄 카드**로 즉시 돌려주는 여행 계획 자동화 서비스입니다.
 
 가장 핵심적인 엔지니어링 포인트는 **"자연어 생성 모델의 출력을 신뢰할 수 있는 JSON 데이터로 강제 정형화하는 것"** 입니다. 이를 위해 FastAPI + Pydantic 스키마 검증 계층이 AI와 프론트엔드 사이에서 **데이터 게이트키퍼** 역할을 합니다.
 
-### 전체 아키텍처 흐름 (실제 배포 구조 기준)
+### 1-2. 전체 아키텍처 흐름 (실제 배포 구조 기준)
 
 ```
 [React 앱 (Vercel)] ──POST── [FastAPI 서버 (Render)] ──generate_content_async── [Gemini API]
@@ -60,7 +62,7 @@
 
 ## 🧰 2. 사용 기술 및 라이브러리 (Tech Stack & Dependencies)
 
-### Frontend (`frontend/package.json`)
+### 2-1. Frontend (`frontend/package.json`)
 
 | 구분 | 기술 | 버전 |
 |---|---|---|
@@ -72,7 +74,7 @@
 
 > ⚠️ 참고: `frontend/index.html` + `public/vite.svg`는 순수 Vite 템플릿 그대로이며, **Tailwind CSS는 실제 React 앱(`App.jsx`)에는 사용되지 않습니다.** (Tailwind는 저장소 루트의 별도 정적 포트폴리오 페이지에서만 CDN으로 로드됩니다. 아래 4번 항목 참고)
 
-### Backend (`backend/requirements.txt`)
+### 2-2. Backend (`backend/requirements.txt`)
 
 | 구분 | 기술 | 버전 |
 |---|---|---|
@@ -83,7 +85,7 @@
 | 환경변수 | ![dotenv](https://img.shields.io/badge/python--dotenv-1.2.1-yellow) | 1.2.1 |
 | 언어 | ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) | 3.10+ |
 
-### 배포 & 외부 서비스
+### 2-3. 배포 & 외부 서비스
 
 | 구분 | 서비스 |
 |---|---|
@@ -123,7 +125,7 @@ origins = ["https://aiplanai.vercel.app", "http://localhost:5173", "http://127.0
 
 ---
 
-## 🗂️ 4. 프로젝트 구조 및 파일 설명 (Directory Structure)
+## 📁 4. 프로젝트 구조 및 파일 설명 (Directory Structure)
 
 ```text
 Plan-AI-main/
@@ -208,23 +210,23 @@ npm run preview    # 빌드 결과 로컬 미리보기
 
 혼자 기획부터 배포까지 진행하면서 겪었던 시행착오와, 아직 해결하지 못한 과제들을 솔직하게 정리해보았습니다.
 
-### 🔸 AI 자동 재시도, 사실 아직 못 붙였습니다
+### 6-1. 🔸 AI 자동 재시도, 사실 아직 못 붙였습니다
 처음 기획할 땐 AI가 JSON을 이상하게 반환하면 에러 메시지를 다시 프롬프트에 넣어서 자동으로 재요청하는 "Self-Correction" 로직까지 넣고 싶었습니다. 그런데 실제로 구현해보니 `json.loads()`가 실패하는 케이스가 생각보다 드물었고, 우선 서비스부터 돌아가게 만드는 게 급했던 터라 지금은 실패하면 그냥 `HTTPException(500)`으로 던지고, 프론트엔드에서 "처음부터 다시하기" 버튼으로 사용자가 직접 재시도하도록 해두었습니다. `for attempt in range(2)` 정도로 리트라이 루프를 도는 건 다음 업데이트 때 꼭 넣으려고 합니다.
 
-### 🔸 API 주소, 부끄럽지만 하드코딩 상태입니다
+### 6-2. 🔸 API 주소, 부끄럽지만 하드코딩 상태입니다
 `App.jsx`에 `API_URL`을 Render 배포 주소로 그대로 박아두었습니다. 로컬 백엔드를 테스트할 때마다 이 줄을 손으로 고쳤다가 배포 전에 다시 되돌리는 걸 몇 번 반복하고 나서야 "아, 이거 `.env`로 뺐어야 했는데" 싶었습니다. `VITE_API_URL` 환경변수로 분리하는 작업은 백로그에 올려두었습니다.
 
-### 🔸 리팩터링하다 만 파일들 (아직 정리하지 못했습니다)
+### 6-3. 🔸 리팩터링하다 만 파일들 (아직 정리하지 못했습니다)
 - `backend/app/models.py` — 원래 모델 정의를 여기 따로 빼두었는데, 나중에 `main.py` 안에서 프롬프트 빌더와 같이 관리하는 게 편해서 모델을 통째로 복사해와 다시 정의해버렸습니다. 그러다 보니 `models.py`는 지금 아무 데서도 호출되지 않는 상태입니다. 심지어 두 파일의 `ScheduleItem.type` 허용값도 미묘하게 다릅니다(`models.py`는 6종, `main.py`는 `shopping`/`sightseeing`이 추가되어 8종) — AI가 새 타입을 반환하는 걸 보고 급하게 `main.py` 쪽만 고치고 `models.py`는 깜빡했던 흔적입니다. 조만간 하나로 합치거나 `models.py`를 삭제해야 합니다.
 - `frontend/src/App.css` — 처음엔 여기에 스타일을 작성했는데, 배포 환경에서 CSS 파일이 제대로 적용되지 않는 이슈가 있어서 그냥 `App.jsx` 안에 템플릿 리터럴로 스타일을 통째로 넣어버렸습니다(`AppCssStyles`). 그 뒤로 `App.css`는 그대로 방치된 상태입니다. 둘 중 하나로 정리해야 하는데 아직 손을 대지 못했습니다.
 
-### 🔸 API 키, 다시 한번 무섭게 다뤄야 한다는 걸 느꼈습니다
+### 6-4. 🔸 API 키, 다시 한번 무섭게 다뤄야 한다는 걸 느꼈습니다
 `backend/.env`에 `GOOGLE_API_KEY`를 넣고 `.gitignore`에도 등록해두었지만, 압축해서 옮기거나 채팅으로 공유하는 순간 `.gitignore`는 아무 소용이 없다는 걸 새삼 느꼈습니다. Render/Vercel 배포 시에는 `.env` 파일이 아니라 각 플랫폼의 환경변수 설정에 키를 등록해야 하며, 키가 한 번이라도 외부로 노출되었다면 무조건 Google AI Studio에서 바로 폐기하고 재발급받는 습관을 들여야겠다고 다짐했습니다.
 
-### 🔸 Render 무료 플랜 콜드 스타트 때문에 타임아웃을 60초로 늘렸습니다
+### 6-5. 🔸 Render 무료 플랜 콜드 스타트 때문에 타임아웃을 60초로 늘렸습니다
 배포 초기에 첫 요청이 30초를 넘겨도 끝나지 않아 에러가 계속 발생했습니다. 원인을 찾아보니 Render 무료 티어가 트래픽이 없으면 서버를 재워버리는 것이었습니다. 그래서 `axios` 타임아웃을 넉넉하게 60초로 잡아두었는데, 그래도 첫 방문자 입장에서는 로딩 화면이 다소 길게 느껴질 수 있어 개선 여지가 있습니다.
 
-### 🔸 CORS 프리플라이트 때문에 한참 헤맸습니다
+### 6-6. 🔸 CORS 프리플라이트 때문에 한참 헤맸습니다
 로컬에서는 멀쩡히 되던 게 배포하니까 요청 자체가 나가지 않아 한참 삽질했습니다. `CORSMiddleware`만으로는 Render 프록시를 거치면서 프리플라이트(OPTIONS) 요청이 가끔 막힌다는 걸 나중에 알게 되었고, `@app.options("/plan-ai")`를 따로 열어 명시적으로 200을 내려주고 나서야 해결되었습니다.
 
 ---
@@ -232,5 +234,7 @@ npm run preview    # 빌드 결과 로컬 미리보기
 <div align="center">
 
 Made with React, FastAPI & Gemini — AI 서비스 신뢰성 확보를 위한 프로젝트
+
+<sub>Made by <a href="https://github.com/HwangJuseok">황주석 (HwangJuseok)</a> · <a href="https://github.com/HwangJuseok?tab=repositories">다른 프로젝트 보기</a></sub>
 
 </div>
